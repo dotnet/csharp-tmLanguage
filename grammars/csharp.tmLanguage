@@ -10366,7 +10366,7 @@
       <key>preprocessor-app-directive-package-primary</key>
       <dict>
         <key>begin</key>
-        <string>\G\s+("(?:\\.|[^"\\])*"|[^\s@="]+)(?:\s*(@)(?:\s*("(?:\\.|[^"\\])*"|(?![^=\s"]+=)[^\s"]+))?)?</string>
+        <string>\G\s+("(?:\\.|[^"\\])*"|[^\s@="]+)(?:\s*(@)(?:\s*(?!(?:"(?:\\.|[^"\\])*"|[^=\s"]+)\s*=)("(?:\\.|[^"\\])*"|(?![^=\s"]+=)[^\s"]+))?)?</string>
         <key>beginCaptures</key>
         <dict>
           <key>1</key>
@@ -10533,7 +10533,7 @@
         <array>
           <dict>
             <key>include</key>
-            <string>#string-literal</string>
+            <string>#preprocessor-app-directive-string</string>
           </dict>
           <dict>
             <key>include</key>
@@ -10547,7 +10547,7 @@
         <array>
           <dict>
             <key>include</key>
-            <string>#string-literal</string>
+            <string>#preprocessor-app-directive-string</string>
           </dict>
           <dict>
             <key>name</key>
@@ -10560,7 +10560,7 @@
       <key>preprocessor-app-directive-metadata</key>
       <dict>
         <key>match</key>
-        <string>\s+("(?:\\.|[^"\\])*"|[^=\s"]+)\s*(=)\s*("(?:\\.|[^"\\])*"|[^\s"]*)</string>
+        <string>\s+("(?:\\.|[^"\\])*"|[^=\s"]+)\s*(=)(?:[ \t]*(?!(?:"(?:\\.|[^"\\])*"|[^=\s"]+)\s*=)("(?:\\.|[^"\\])*"|[^\s"]+))?</string>
         <key>captures</key>
         <dict>
           <key>1</key>
@@ -10589,6 +10589,43 @@
             </array>
           </dict>
         </dict>
+      </dict>
+      <key>preprocessor-app-directive-string</key>
+      <dict>
+        <key>name</key>
+        <string>string.quoted.double.cs</string>
+        <key>begin</key>
+        <string>"</string>
+        <key>beginCaptures</key>
+        <dict>
+          <key>0</key>
+          <dict>
+            <key>name</key>
+            <string>punctuation.definition.string.begin.cs</string>
+          </dict>
+        </dict>
+        <key>end</key>
+        <string>(")|((?:[^\\\n])$)</string>
+        <key>endCaptures</key>
+        <dict>
+          <key>1</key>
+          <dict>
+            <key>name</key>
+            <string>punctuation.definition.string.end.cs</string>
+          </dict>
+          <key>2</key>
+          <dict>
+            <key>name</key>
+            <string>invalid.illegal.newline.cs</string>
+          </dict>
+        </dict>
+        <key>patterns</key>
+        <array>
+          <dict>
+            <key>include</key>
+            <string>#string-character-escape</string>
+          </dict>
+        </array>
       </dict>
       <key>preprocessor-app-directive-generic</key>
       <dict>

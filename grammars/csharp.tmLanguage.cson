@@ -6207,7 +6207,7 @@ repository:
       }
     ]
   'preprocessor-app-directive-package-primary':
-    begin: '\\G\\s+("(?:\\\\.|[^"\\\\])*"|[^\\s@="]+)(?:\\s*(@)(?:\\s*("(?:\\\\.|[^"\\\\])*"|(?![^=\\s"]+=)[^\\s"]+))?)?'
+    begin: '\\G\\s+("(?:\\\\.|[^"\\\\])*"|[^\\s@="]+)(?:\\s*(@)(?:\\s*(?!(?:"(?:\\\\.|[^"\\\\])*"|[^=\\s"]+)\\s*=)("(?:\\\\.|[^"\\\\])*"|(?![^=\\s"]+=)[^\\s"]+))?)?'
     beginCaptures:
       '1':
         patterns: [
@@ -6299,7 +6299,7 @@ repository:
   'preprocessor-app-directive-name':
     patterns: [
       {
-        include: '#string-literal'
+        include: '#preprocessor-app-directive-string'
       }
       {
         include: '#preprocessor-app-directive-package-name'
@@ -6308,7 +6308,7 @@ repository:
   'preprocessor-app-directive-value':
     patterns: [
       {
-        include: '#string-literal'
+        include: '#preprocessor-app-directive-string'
       }
       {
         name: 'string.unquoted.preprocessor.message.cs'
@@ -6316,7 +6316,7 @@ repository:
       }
     ]
   'preprocessor-app-directive-metadata':
-    match: '\\s+("(?:\\\\.|[^"\\\\])*"|[^=\\s"]+)\\s*(=)\\s*("(?:\\\\.|[^"\\\\])*"|[^\\s"]*)'
+    match: '\\s+("(?:\\\\.|[^"\\\\])*"|[^=\\s"]+)\\s*(=)(?:[ \\t]*(?!(?:"(?:\\\\.|[^"\\\\])*"|[^=\\s"]+)\\s*=)("(?:\\\\.|[^"\\\\])*"|[^\\s"]+))?'
     captures:
       '1':
         patterns: [
@@ -6332,6 +6332,23 @@ repository:
             include: '#preprocessor-app-directive-value'
           }
         ]
+  'preprocessor-app-directive-string':
+    name: 'string.quoted.double.cs'
+    begin: '"'
+    beginCaptures:
+      '0':
+        name: 'punctuation.definition.string.begin.cs'
+    end: '(")|((?:[^\\\\\\n])$)'
+    endCaptures:
+      '1':
+        name: 'punctuation.definition.string.end.cs'
+      '2':
+        name: 'invalid.illegal.newline.cs'
+    patterns: [
+      {
+        include: '#string-character-escape'
+      }
+    ]
   'preprocessor-app-directive-generic':
     match: '\\b(.*)?\\s*'
     captures:

@@ -844,6 +844,44 @@ void Bar()
             ]);
         });
 
+        it("#:package with metadata after spaced empty version", async () => {
+            const input = `#:package Pkg@ PrivateAssets = "all"`;
+            const tokens = await tokenize(input);
+
+            tokens.should.deep.equal([
+                Token.Punctuation.Hash,
+                Token.Punctuation.Colon,
+                Token.Keyword.Preprocessor.Package,
+                Token.Identifier.PreprocessorSymbol("Pkg"),
+                Token.Punctuation.At,
+                Token.Identifier.PreprocessorSymbol("PrivateAssets"),
+                Token.Punctuation.Equals,
+                Token.Punctuation.String.Begin,
+                Token.Literal.String("all"),
+                Token.Punctuation.String.End,
+            ]);
+        });
+
+        it("#:package with quoted metadata after empty version", async () => {
+            const input = `#:package Pkg@ "PrivateAssets"="all"`;
+            const tokens = await tokenize(input);
+
+            tokens.should.deep.equal([
+                Token.Punctuation.Hash,
+                Token.Punctuation.Colon,
+                Token.Keyword.Preprocessor.Package,
+                Token.Identifier.PreprocessorSymbol("Pkg"),
+                Token.Punctuation.At,
+                Token.Punctuation.String.Begin,
+                Token.Literal.String("PrivateAssets"),
+                Token.Punctuation.String.End,
+                Token.Punctuation.Equals,
+                Token.Punctuation.String.Begin,
+                Token.Literal.String("all"),
+                Token.Punctuation.String.End,
+            ]);
+        });
+
         it("#:package with quoted arguments and metadata values", async () => {
             const input = `#:package Pkg @ "1.0" Note = "a\\\"b=c" "Other" = ""`;
             const tokens = await tokenize(input);
@@ -870,6 +908,23 @@ void Bar()
                 Token.Punctuation.Equals,
                 Token.Punctuation.String.Begin,
                 Token.Punctuation.String.End,
+            ]);
+        });
+
+        it("#:package with empty metadata value before another item", async () => {
+            const input = `#:package Pkg Note= PrivateAssets=all`;
+            const tokens = await tokenize(input);
+
+            tokens.should.deep.equal([
+                Token.Punctuation.Hash,
+                Token.Punctuation.Colon,
+                Token.Keyword.Preprocessor.Package,
+                Token.Identifier.PreprocessorSymbol("Pkg"),
+                Token.Identifier.PreprocessorSymbol("Note"),
+                Token.Punctuation.Equals,
+                Token.Identifier.PreprocessorSymbol("PrivateAssets"),
+                Token.Punctuation.Equals,
+                Token.PreprocessorMessage("all"),
             ]);
         });
 
@@ -1145,6 +1200,24 @@ void Bar()
                 Token.Punctuation.String.Begin,
                 Token.Literal.String("My.Sdk"),
                 Token.Punctuation.String.End,
+                Token.Punctuation.At,
+                Token.Punctuation.String.Begin,
+                Token.Literal.String("1.0.0"),
+                Token.Punctuation.String.End,
+            ]);
+        });
+
+        it("#:sdk with adjacent quoted version", async () => {
+            const input = `#:sdk My.Sdk@"1.0.0"`;
+            const tokens = await tokenize(input);
+
+            tokens.should.deep.equal([
+                Token.Punctuation.Hash,
+                Token.Punctuation.Colon,
+                Token.Keyword.Preprocessor.Sdk,
+                Token.Identifier.PreprocessorSymbol("My"),
+                Token.Punctuation.Dot,
+                Token.Identifier.PreprocessorSymbol("Sdk"),
                 Token.Punctuation.At,
                 Token.Punctuation.String.Begin,
                 Token.Literal.String("1.0.0"),
