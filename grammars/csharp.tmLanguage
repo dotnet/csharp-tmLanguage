@@ -10560,7 +10560,7 @@
       <key>preprocessor-app-directive-metadata</key>
       <dict>
         <key>match</key>
-        <string>\s+("(?:\\.|[^"\\])*"|[^=\s"]+)\s*(=)(?:[ \t]*(?!(?:"(?:\\.|[^"\\])*"|[^=\s"]+)\s*=)("(?:\\.|[^"\\])*"|[^\s"]+))?</string>
+        <string>\s+("(?:\\.|[^"\\])*"|[^=\s"]+)\s*(=)(?:("(?:\\.|[^"\\])*"|[^\s"]+)|[ \t]+(?!(?:"(?:\\.|[^"\\])*"|[^=\s"]+)\s*=)("(?:\\.|[^"\\])*"|[^\s"]+))?</string>
         <key>captures</key>
         <dict>
           <key>1</key>
@@ -10579,6 +10579,16 @@
             <string>punctuation.separator.equals.cs</string>
           </dict>
           <key>3</key>
+          <dict>
+            <key>patterns</key>
+            <array>
+              <dict>
+                <key>include</key>
+                <string>#preprocessor-app-directive-value</string>
+              </dict>
+            </array>
+          </dict>
+          <key>4</key>
           <dict>
             <key>patterns</key>
             <array>

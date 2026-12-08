@@ -1091,6 +1091,21 @@ void Bar()
             ]);
         });
 
+        it("#:include with equals in unquoted metadata value", async () => {
+            const input = `#:include appsettings.json Link=a=b.json`;
+            const tokens = await tokenize(input);
+
+            tokens.should.deep.equal([
+                Token.Punctuation.Hash,
+                Token.Punctuation.Colon,
+                Token.Keyword.Preprocessor.Include,
+                Token.PreprocessorMessage("appsettings.json"),
+                Token.Identifier.PreprocessorSymbol("Link"),
+                Token.Punctuation.Equals,
+                Token.PreprocessorMessage("a=b.json"),
+            ]);
+        });
+
         it("#:property", async () => {
             const input = `#:property`;
             const tokens = await tokenize(input);

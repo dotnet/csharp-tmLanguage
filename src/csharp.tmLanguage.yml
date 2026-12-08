@@ -3778,13 +3778,16 @@ repository:
       match: .+
 
   preprocessor-app-directive-metadata:
-    match: '\s+("(?:\\.|[^"\\])*"|[^=\s"]+)\s*(=)(?:[ \t]*(?!(?:"(?:\\.|[^"\\])*"|[^=\s"]+)\s*=)("(?:\\.|[^"\\])*"|[^\s"]+))?'
+    match: '\s+("(?:\\.|[^"\\])*"|[^=\s"]+)\s*(=)(?:("(?:\\.|[^"\\])*"|[^\s"]+)|[ \t]+(?!(?:"(?:\\.|[^"\\])*"|[^=\s"]+)\s*=)("(?:\\.|[^"\\])*"|[^\s"]+))?'
     captures:
       '1':
         patterns:
         - include: '#preprocessor-app-directive-name'
       '2': { name: punctuation.separator.equals.cs }
       '3':
+        patterns:
+        - include: '#preprocessor-app-directive-value'
+      '4':
         patterns:
         - include: '#preprocessor-app-directive-value'
 
